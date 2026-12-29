@@ -1,0 +1,466 @@
+:root {
+  --deep-night: #17102d;
+  --night: #231945;
+  --violet: #534ab7;
+  --lavender: #b8b0f0;
+  --mist: #e3dffa;
+  --display: 'Marcellus', serif;
+  --text: 'Zen Kaku Gothic New', sans-serif;
+  --japanese: 'Zen Old Mincho', serif;
+  /* One unit is 1% of a 16:9 stage, so type keeps its proportion on any projector. */
+  --u: min(1vw, 1.7778vh);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+}
+
+body {
+  overflow: hidden;
+  background: var(--deep-night);
+  color: var(--mist);
+  font-family: var(--text);
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+body.idle {
+  cursor: none;
+}
+
+.stage,
+.deep,
+.harbour,
+.scene,
+.snow {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.japanese-name {
+  position: absolute;
+  top: calc(3.4 * var(--u));
+  right: calc(4 * var(--u));
+  font-family: var(--japanese);
+  font-size: calc(3.4 * var(--u));
+  line-height: 1;
+  color: var(--lavender);
+}
+
+/* ---------- harbour ---------- */
+
+.harbour {
+  background: var(--night);
+}
+
+.cover-title {
+  position: absolute;
+  top: calc(6 * var(--u));
+  left: calc(6 * var(--u));
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: calc(6.4 * var(--u));
+  line-height: 1.08;
+}
+
+.water-lines {
+  animation: drift 9s ease-in-out infinite alternate;
+}
+
+.rock,
+.skip,
+.dance,
+.thump,
+.sparkle {
+  transform-box: fill-box;
+  transform-origin: 50% 100%;
+}
+
+.thump,
+.sparkle {
+  transform-origin: 50% 50%;
+}
+
+.rock { animation: rock 1.4s ease-in-out infinite alternate; }
+.rock.slow { animation-duration: 2.3s; }
+.dance { animation: dance 0.42s ease-in-out infinite alternate; }
+.thump { animation: thump 0.5s ease-out infinite; }
+.sparkle { animation: sparkle 1.6s ease-in-out infinite; }
+.bulb { animation: bulb 2s ease-in-out infinite; }
+.beams { transform-origin: 430px -360px; animation: sweep 3s ease-in-out infinite alternate; }
+.skip { animation: skip 0.36s ease-in-out infinite alternate; }
+
+.lane { transform: translateX(calc(var(--x, -900) * 1px)); }
+.lane.go { animation: cross 3.4s linear infinite; }
+.lane-2.go { animation-duration: 4.6s; animation-direction: normal; animation-delay: 0.5s; }
+.lane-3.go { animation-duration: 2.7s; animation-delay: 1.1s; }
+
+.harbour.frozen * {
+  animation-play-state: paused !important;
+}
+
+@keyframes drift { to { transform: translateX(26px); } }
+@keyframes rock { from { transform: rotate(-1.6deg); } to { transform: translateY(-12px) rotate(1.6deg); } }
+@keyframes dance { from { transform: translateY(0); } to { transform: translateY(-16px); } }
+@keyframes thump { from { transform: scale(1.35); } to { transform: scale(0.8); } }
+@keyframes sparkle { 0%, 100% { transform: scale(0.2); } 50% { transform: scale(1); } }
+/* Slow colour changes only: no strobing, for anyone in the room sensitive to flashes. */
+@keyframes bulb { 50% { opacity: 0.45; } }
+@keyframes sweep { from { transform: rotate(-14deg); } to { transform: rotate(14deg); } }
+@keyframes skip { from { transform: rotate(-3deg); } to { transform: translateY(-14px) rotate(2deg); } }
+@keyframes cross { from { transform: translateX(-900px); } to { transform: translateX(2700px); } }
+
+/* ---------- the deep ---------- */
+
+.deep {
+  background: linear-gradient(var(--night), var(--deep-night) 45%);
+}
+
+.frame {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: calc(100 * var(--u));
+  height: calc(56.25 * var(--u));
+  margin: calc(-28.125 * var(--u)) 0 0 calc(-50 * var(--u));
+}
+
+.art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+
+.bleed {
+  position: absolute;
+  inset: -50vh -50vw;
+}
+
+.night {
+  background: #0a0714;
+}
+
+.dusk {
+  /* The descent gradient: surface to depth. */
+  inset: calc((56.25 * var(--u) - 100vh) / 2) calc((100 * var(--u) - 100vw) / 2);
+  background: linear-gradient(var(--violet), var(--night) 62%, var(--deep-night));
+}
+
+.nagi-place {
+  position: absolute;
+  left: calc(30 * var(--u));
+  top: calc(5.6 * var(--u));
+  width: calc(40 * var(--u));
+  height: calc(30 * var(--u));
+}
+
+.nagi {
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: breathe 5s ease-in-out infinite alternate;
+}
+
+.nagi.still {
+  animation-play-state: paused;
+}
+
+.ink,
+.port {
+  fill: var(--lavender);
+  fill-rule: evenodd;
+}
+
+.port {
+  opacity: 0;
+}
+
+.port-0 {
+  fill: var(--mist);
+}
+
+.stroke {
+  fill: none;
+  stroke: #fff;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.ping {
+  fill: none;
+  stroke: var(--lavender);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+  opacity: 0;
+}
+
+.gauge {
+  position: absolute;
+  left: calc(4 * var(--u));
+  top: calc(4 * var(--u));
+  font-size: calc(1.5 * var(--u));
+  font-variant-numeric: tabular-nums;
+  color: var(--lavender);
+  opacity: 0;
+}
+
+.deep .japanese-name {
+  opacity: 0;
+}
+
+/* ---------- words ---------- */
+
+.say {
+  position: absolute;
+  left: calc(6 * var(--u));
+}
+
+.say h2 {
+  font-family: var(--display);
+  font-weight: 400;
+  font-size: calc(4 * var(--u));
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.say p {
+  margin-top: calc(1.2 * var(--u));
+  font-size: calc(1.9 * var(--u));
+  line-height: 1.5;
+  color: var(--lavender);
+  text-wrap: balance;
+}
+
+.say-power,
+.say-meet,
+.say-strong {
+  left: 0;
+  right: 0;
+  bottom: calc(5 * var(--u));
+  text-align: center;
+}
+
+.say-meet h2 {
+  font-size: calc(5 * var(--u));
+}
+
+.say-meet p,
+.say-power p,
+.say-strong p,
+.say-name p {
+  margin-top: calc(0.8 * var(--u));
+}
+
+.say-family {
+  bottom: calc(4 * var(--u));
+  width: calc(52 * var(--u));
+}
+
+.say-lawyer {
+  top: calc(19 * var(--u));
+  width: calc(36 * var(--u));
+}
+
+.say-purple {
+  top: calc(4.4 * var(--u));
+}
+
+.say-purple h2 {
+  font-size: calc(4.6 * var(--u));
+}
+
+.say-strong {
+  bottom: calc(12.4 * var(--u));
+}
+
+.say-afraid,
+.say-lights {
+  top: calc(8 * var(--u));
+  width: calc(44 * var(--u));
+}
+
+/* One line, so it stays clear of the periscope. */
+.say-lights p {
+  width: calc(60 * var(--u));
+}
+
+.say-place {
+  top: calc(18 * var(--u));
+  width: calc(38 * var(--u));
+}
+
+.say-breathe {
+  top: calc(14 * var(--u));
+  width: calc(38 * var(--u));
+}
+
+.say-breathe h2 {
+  font-size: calc(3.2 * var(--u));
+}
+
+.say-breathe h2 + h2 {
+  margin-top: calc(3.4 * var(--u));
+}
+
+/* ---------- family ---------- */
+
+.stencil {
+  font-family: 'Arial Narrow', Impact, sans-serif;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+}
+
+.march {
+  animation: march 14s ease-in-out infinite alternate;
+}
+
+.hear {
+  fill: var(--violet);
+  transform-origin: 1330px 510px;
+  animation: hear 8s linear infinite;
+}
+
+/* ---------- colour ---------- */
+
+.colour {
+  position: absolute;
+  inset: 0;
+}
+
+.layer {
+  fill: none;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+}
+
+.words {
+  position: absolute;
+  inset: 0;
+}
+
+.words > div {
+  position: absolute;
+  left: calc(6 * var(--u));
+  right: calc(6 * var(--u));
+  display: grid;
+  grid-template-columns: calc(42 * var(--u)) 1fr;
+  align-items: baseline;
+}
+
+.words > :nth-child(1) { top: calc(14.6 * var(--u)); }
+.words > :nth-child(2) { top: calc(29.2 * var(--u)); }
+.words > :nth-child(3) { top: calc(43.6 * var(--u)); }
+
+.words dt {
+  font-family: var(--display);
+  font-size: calc(7 * var(--u));
+  line-height: 1.1;
+}
+
+.words dd {
+  margin: 0;
+  font-size: calc(2 * var(--u));
+  color: var(--lavender);
+}
+
+/* ---------- pressure, headlights, porthole ---------- */
+
+.strain { animation: strain 2.8s ease-in-out infinite alternate; }
+.school { animation: school 9s ease-in-out infinite alternate; }
+.school.slow { animation-duration: 13s; }
+.swim { animation: swim 26s linear infinite; }
+.rays { animation: school 12s ease-in-out infinite alternate; }
+
+/* ---------- ending ---------- */
+
+.say-name {
+  left: calc(28.5 * var(--u));
+  top: calc(7.4 * var(--u));
+}
+
+.say-name h2 {
+  font-size: calc(5 * var(--u));
+}
+
+.kanji {
+  position: absolute;
+  inset: 0;
+  /* Up to the top of the screen on projectors taller than 16:9. */
+  transform: translateY(calc((56.25 * var(--u) - 100vh) / 2));
+}
+
+.sign {
+  position: absolute;
+  left: 0;
+  width: calc(34.4 * var(--u));
+  top: calc(12.24 * var(--u));
+  height: 0;
+  line-height: 0;
+  text-align: center;
+  font-family: var(--japanese);
+  font-size: calc(8.3 * var(--u));
+  color: var(--mist);
+}
+
+.lockup {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: calc(26 * var(--u));
+  text-align: center;
+}
+
+.wordmark {
+  font-family: var(--display);
+  font-size: calc(6.4 * var(--u));
+  line-height: 1.1;
+  letter-spacing: 0.3em;
+  text-indent: 0.3em;
+}
+
+.tagline {
+  margin-top: calc(0.6 * var(--u));
+  font-size: calc(1.5 * var(--u));
+  letter-spacing: 0.12em;
+  color: var(--lavender);
+}
+
+.tagline span {
+  margin-right: 0.8em;
+}
+
+.promise {
+  margin-top: calc(5.4 * var(--u));
+  font-family: var(--display);
+  font-size: calc(2.9 * var(--u));
+  line-height: 1.35;
+}
+
+@keyframes breathe { from { transform: translateY(0); } to { transform: translateY(calc(-0.7 * var(--u))); } }
+@keyframes march { to { transform: translateX(-70px); } }
+@keyframes hear { 0% { transform: scale(1.2); opacity: 0; } 25% { opacity: 0.9; } 85% { opacity: 0.9; } 100% { transform: scale(0.84); opacity: 0; } }
+@keyframes strain { from { transform: translateX(0); } to { transform: translateX(26px); } }
+@keyframes school { to { transform: translateX(-46px); } }
+@keyframes swim { to { transform: translateX(1150px); } }
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  .lane.go {
+    animation: none !important;
+  }
+
+  .lane-1.go { transform: translateX(700px); }
+}
