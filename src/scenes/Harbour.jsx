@@ -20,6 +20,7 @@ export default function Harbour() {
         <br />
         purple submarine
       </h1>
+      <p className="cover-place">tokyo harbour</p>
       <JapaneseName />
 
       <svg className="scene boats" viewBox="0 0 1920 1080" preserveAspectRatio="xMidYMid slice" aria-hidden="true">

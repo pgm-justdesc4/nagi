@@ -6,11 +6,7 @@ const LAYERS = [
   { tone: '#1F163D', y: 930 },
 ]
 
-const WORDS = [
-  ['calm', 'nothing here asks for your attention.'],
-  ['confidence', 'he has nothing left to prove.'],
-  ['depth', 'there is more below than you expect.'],
-]
+const WORDS = ['calm', 'confidence', 'depth']
 
 /** Four strokes of paint that fill the screen with Nagi's colour. */
 export default function Colour() {
@@ -29,16 +25,13 @@ export default function Colour() {
         ))}
       </svg>
       <div className="say say-purple">
-        <h2>nagi is dark purple.</h2>
+        <h2>his dark purple colour stands for</h2>
       </div>
-      <dl className="words">
-        {WORDS.map(([word, why]) => (
-          <div key={word}>
-            <dt>{word}</dt>
-            <dd>{why}</dd>
-          </div>
+      <div className="words">
+        {WORDS.map((word) => (
+          <p key={word}>{word}</p>
         ))}
-      </dl>
+      </div>
     </div>
   )
 }

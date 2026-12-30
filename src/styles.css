@@ -73,6 +73,14 @@ body.idle {
   line-height: 1.08;
 }
 
+.cover-place {
+  position: absolute;
+  top: calc(21.2 * var(--u));
+  left: calc(6.3 * var(--u));
+  font-size: calc(2.2 * var(--u));
+  color: var(--lavender);
+}
+
 .water-lines {
   animation: drift 9s ease-in-out infinite alternate;
 }
@@ -150,12 +158,6 @@ body.idle {
 
 .night {
   background: #0a0714;
-}
-
-.dusk {
-  /* The descent gradient: surface to depth. */
-  inset: calc((56.25 * var(--u) - 100vh) / 2) calc((100 * var(--u) - 100vw) / 2);
-  background: linear-gradient(var(--violet), var(--night) 62%, var(--deep-night));
 }
 
 .nagi-place {
@@ -292,27 +294,10 @@ body.idle {
   width: calc(44 * var(--u));
 }
 
-/* One line, so it stays clear of the periscope. */
-.say-lights p {
-  width: calc(60 * var(--u));
-}
-
-.say-place {
+.say-place,
+.say-offer {
   top: calc(18 * var(--u));
   width: calc(38 * var(--u));
-}
-
-.say-breathe {
-  top: calc(14 * var(--u));
-  width: calc(38 * var(--u));
-}
-
-.say-breathe h2 {
-  font-size: calc(3.2 * var(--u));
-}
-
-.say-breathe h2 + h2 {
-  margin-top: calc(3.4 * var(--u));
 }
 
 /* ---------- family ---------- */
@@ -351,30 +336,17 @@ body.idle {
   inset: 0;
 }
 
-.words > div {
+.words > p {
   position: absolute;
   left: calc(6 * var(--u));
-  right: calc(6 * var(--u));
-  display: grid;
-  grid-template-columns: calc(42 * var(--u)) 1fr;
-  align-items: baseline;
-}
-
-.words > :nth-child(1) { top: calc(14.6 * var(--u)); }
-.words > :nth-child(2) { top: calc(29.2 * var(--u)); }
-.words > :nth-child(3) { top: calc(43.6 * var(--u)); }
-
-.words dt {
   font-family: var(--display);
   font-size: calc(7 * var(--u));
   line-height: 1.1;
 }
 
-.words dd {
-  margin: 0;
-  font-size: calc(2 * var(--u));
-  color: var(--lavender);
-}
+.words > :nth-child(1) { top: calc(14.6 * var(--u)); }
+.words > :nth-child(2) { top: calc(29.2 * var(--u)); }
+.words > :nth-child(3) { top: calc(43.6 * var(--u)); }
 
 /* ---------- pressure, headlights, porthole ---------- */
 
@@ -415,41 +387,68 @@ body.idle {
   color: var(--mist);
 }
 
-.lockup {
+.surfacing {
   position: absolute;
+  inset: 0;
+}
+
+.leg {
+  transform-origin: 0 -42px;
+  animation: stride 0.62s ease-in-out infinite alternate;
+}
+
+.leg-1 { animation-direction: alternate-reverse; }
+
+/* Starts in the colour the harbour water ends with, so the way down has no seam. */
+.abyss {
+  position: absolute;
+  inset: -1px 0 0;
+  background: radial-gradient(ellipse 68% 46% at 50% 72%, #3a3088, transparent) var(--deep-night);
+}
+
+.harbour,
+.above,
+.abyss {
+  will-change: transform;
+}
+
+.under,
+.below .door-light {
+  opacity: 0;
+}
+
+.last {
+  position: absolute;
+  top: calc(10 * var(--u));
   left: 0;
   right: 0;
-  top: calc(26 * var(--u));
   text-align: center;
 }
 
-.wordmark {
+.last h2 {
   font-family: var(--display);
-  font-size: calc(6.4 * var(--u));
-  line-height: 1.1;
-  letter-spacing: 0.3em;
-  text-indent: 0.3em;
+  font-weight: 400;
+  font-size: calc(5.6 * var(--u));
+  line-height: 1.15;
 }
 
-.tagline {
-  margin-top: calc(0.6 * var(--u));
-  font-size: calc(1.5 * var(--u));
-  letter-spacing: 0.12em;
+.last p {
+  margin-top: calc(1.2 * var(--u));
+  font-size: calc(2.2 * var(--u));
   color: var(--lavender);
 }
 
-.tagline span {
-  margin-right: 0.8em;
+.last span {
+  margin-right: 0.5em;
 }
 
-.promise {
-  margin-top: calc(5.4 * var(--u));
-  font-family: var(--display);
-  font-size: calc(2.9 * var(--u));
-  line-height: 1.35;
+.afloat {
+  animation: afloat 5s ease-in-out infinite alternate;
 }
 
 @keyframes breathe { from { transform: translateY(0); } to { transform: translateY(calc(-0.7 * var(--u))); } }
+@keyframes afloat { to { transform: translateY(-7px); } }
+@keyframes stride { from { transform: rotate(-20deg); } to { transform: rotate(20deg); } }
 @keyframes march { to { transform: translateX(-70px); } }
 @keyframes hear { 0% { transform: scale(1.2); opacity: 0; } 25% { opacity: 0.9; } 85% { opacity: 0.9; } 100% { transform: scale(0.84); opacity: 0; } }
 @keyframes strain { from { transform: translateX(0); } to { transform: translateX(26px); } }

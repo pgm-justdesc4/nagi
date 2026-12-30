@@ -3,7 +3,8 @@ import gsap from 'gsap'
 import { STEPS, prepare } from './steps.js'
 import Deep from './scenes/Deep.jsx'
 import Harbour from './scenes/Harbour.jsx'
-import { Kanji } from './scenes/Ending.jsx'
+import Kanji from './scenes/Kanji.jsx'
+import Surfacing from './scenes/Surfacing.jsx'
 
 /** Holds every scene and plays the timeline that belongs to each step. */
 export default function Stage({ step }) {
@@ -39,6 +40,7 @@ export default function Stage({ step }) {
       <div className="frame">
         <Kanji />
       </div>
+      <Surfacing />
     </main>
   )
 }

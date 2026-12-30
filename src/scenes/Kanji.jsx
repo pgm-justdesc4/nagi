@@ -1,7 +1,7 @@
 import { enso } from '../brush.js'
 
 /** What his name means, in the sky above the still harbour: where the title was. */
-export function Kanji() {
+export default function Kanji() {
   return (
     <div className="kanji">
       <svg className="art" viewBox="0 0 1920 1080" aria-hidden="true">
@@ -19,23 +19,6 @@ export function Kanji() {
         <h2>nagi</h2>
         <p>the moment the wind dies and the sea goes completely still.</p>
       </div>
-    </div>
-  )
-}
-
-/** The stacked lockup. Nagi himself is the mark above it. */
-export function Lockup() {
-  return (
-    <div className="lockup">
-      <p className="wordmark">NAGI</p>
-      <p className="tagline">
-        <span lang="ja">凪</span> calm under Tokyo
-      </p>
-      <p className="promise">
-        we don’t sell an escape.
-        <br />
-        we take you below the noise.
-      </p>
     </div>
   )
 }

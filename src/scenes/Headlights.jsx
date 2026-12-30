@@ -114,12 +114,14 @@ export default function Headlights() {
           <circle r="52" fill="#E3DFFA" />
           <path d="M-49-18H49M-52 4H52M-46 26H46M-24-46V46M0-52V52M24-46V46" stroke="#FF2E93" strokeWidth="4" />
         </g>
-        {/* a phone that finally went quiet */}
-        <g transform="translate(1330 925) rotate(-12)">
-          <rect x="-62" y="-112" width="124" height="224" rx="22" fill="#E3DFFA" />
-          <rect x="-50" y="-98" width="100" height="196" rx="12" fill="#17102D" />
-          <path d="M-27 12V2M-9 12V-10M9 12V-24M27 12V-38" stroke="#534AB7" strokeWidth="9" strokeLinecap="round" />
-          <path d="M-32-44 34 20" stroke="#E3DFFA" strokeWidth="6" strokeLinecap="round" />
+        {/* his old law book */}
+        <g transform="translate(1330 965) rotate(-9)">
+          <rect x="-92" y="-122" width="184" height="236" rx="10" fill="#534AB7" />
+          <path d="M-74 100H84V84H-74Z" fill="#E3DFFA" />
+          <path d="M-66-122V84" stroke="#231945" strokeWidth="7" />
+          <text x="14" y="24" textAnchor="middle" fontSize="130" fontFamily="var(--display)" fill="#E3DFFA">
+            §
+          </text>
         </g>
       </g>
     </svg>

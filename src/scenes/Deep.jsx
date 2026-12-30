@@ -6,7 +6,6 @@ import Colour from './Colour.jsx'
 import Pressure from './Pressure.jsx'
 import Headlights from './Headlights.jsx'
 import Porthole from './Porthole.jsx'
-import { Lockup } from './Ending.jsx'
 
 function Say({ name, title, children }) {
   return (
@@ -27,7 +26,6 @@ export default function Deep() {
       <Snow />
       <div className="frame">
         <div className="bleed night" />
-        <div className="bleed dusk" />
         <Military />
         <Listening />
         <Pressure />
@@ -35,35 +33,27 @@ export default function Deep() {
         <Porthole />
         <Nagi />
         <Colour />
-        <Lockup />
 
+        {/* Every line stays close to the words of the backstory. */}
         <Say name="power" title="his superpower is teleporting.">
-          from all that noise, to this.
+          from the busy, noisy world above to the peaceful depths below.
         </Say>
         <Say name="meet" title="this is nagi.">
-          a 32-year-old, dark purple submarine from tokyo harbour.
+          a 32-year-old, dark purple submarine based in tokyo harbour.
         </Say>
         <Say name="family" title="he comes from a family of military submarines.">
-          they dreamed of missions.
+          but he has always been a bit of an outsider.
         </Say>
         <Say name="lawyer" title="he dreamed of becoming a lawyer.">
-          he would rather listen to you than fight.
+          he would rather listen and help others than fight.
         </Say>
-        <Say name="strong" title="he trains like a gymnast.">
-          the sea pushes from every side. he holds still, so you can too.
+        <Say name="strong" title="he is obsessed with gymnastics.">
+          and strong enough to withstand enormous underwater pressure.
         </Say>
-        <Say name="afraid" title="he is afraid of being alone in the dark." />
-        <Say name="lights" title="so he carries two big headlights.">
-          and he never goes down alone. that is where you come in.
-        </Say>
-        <Say name="place" title="he doesn’t want to impress you.">
-          he wants to give you, and everyone who is tired of the noise, a place to find some peace.
-        </Say>
-        <div className="say say-breathe">
-          <h2>leave the city on the surface.</h2>
-          <h2>no signal. that’s the point.</h2>
-          <h2>breathe out.</h2>
-        </div>
+        <Say name="afraid" title="he secretly fears being alone in the dark." />
+        <Say name="lights" title="that’s why he relies on his two big headlights." />
+        <Say name="place" title="he doesn’t want to stand out or impress anyone." />
+        <Say name="offer" title="he wants to offer people a place to escape the noise and simply find some peace." />
       </div>
       <div className="gauge">
         <span className="depth-value">0</span> m below

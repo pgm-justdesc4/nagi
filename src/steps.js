@@ -40,8 +40,8 @@ const setDepth = (q, tl, to, duration, at) => {
 export function prepare(q) {
   gsap.set(q('.enter-party'), { x: PARTY_AWAY })
   gsap.set(q('.enter-yacht'), { x: 1300 })
-  gsap.set(q('.say > *, .words > *, .lockup > *, .sign'), { autoAlpha: 0 })
-  gsap.set(q('.night, .dusk, .military, .listening, .colour, .pressure, .headlights, .porthole'), { autoAlpha: 0 })
+  gsap.set(q('.say > *, .words > *, .sign'), { autoAlpha: 0 })
+  gsap.set(q('.night, .military, .listening, .colour, .pressure, .headlights, .porthole, .surfacing, .abyss, .last > *'), { autoAlpha: 0 })
   gsap.set(q('.ping'), { transformOrigin: '50% 50%' })
 }
 
@@ -49,7 +49,8 @@ export function prepare(q) {
 function cover(q) {
   return gsap
     .timeline()
-    .from(q('.cover-title'), { autoAlpha: 0, y: -24, ...SINK }, 0.3)
+    .from(q('.harbour .cover-title'), { autoAlpha: 0, y: -24, ...SINK }, 0.3)
+    .from(q('.harbour .cover-place'), { autoAlpha: 0, y: -24, ...SINK }, 0.6)
     .from(q('.harbour .japanese-name'), { autoAlpha: 0, y: -24, ...SINK }, 0.6)
 }
 
@@ -57,7 +58,7 @@ function cover(q) {
 function partyBoat(q) {
   return gsap
     .timeline()
-    .to(q('.cover-title, .harbour .japanese-name'), { autoAlpha: 0, duration: 0.6 })
+    .to(q('.harbour .cover-title, .harbour .cover-place, .harbour .japanese-name'), { autoAlpha: 0, duration: 0.6 })
     .fromTo(q('.enter-party'), { x: PARTY_AWAY }, { x: 0, duration: 1.6, ease: 'power2.out' }, 0.2)
 }
 
@@ -190,7 +191,7 @@ function headlights(q) {
   return tl
 }
 
-/** 12. Inside: the place he offers. */
+/** 12. Inside, looking out. */
 function place(q) {
   const tl = gsap.timeline()
   leave(q, tl, 'lights')
@@ -202,11 +203,11 @@ function place(q) {
   return tl
 }
 
-/** 13. Three slow sentences. */
-function breathe(q) {
+/** 13. What he offers instead. */
+function offer(q) {
   const tl = gsap.timeline()
   leave(q, tl, 'place')
-  tl.fromTo(q('.say-breathe > *'), { autoAlpha: 0, y: -24 }, { autoAlpha: 1, y: 0, stagger: 1.6, ...SINK }, 0.6)
+  arrive(q, tl, 'offer', 0.6)
   return tl
 }
 
@@ -230,7 +231,7 @@ function name(q) {
   const wind = { spent: 0 }
   let moving
   const tl = gsap.timeline()
-  leave(q, tl, 'breathe')
+  leave(q, tl, 'offer')
   tl.set(q('.harbour'), { className: 'harbour', display: 'block' }, 0)
     .set(q('.lane'), { attr: { class: (i, el) => el.getAttribute('class').replace(' go', '') } }, 0)
     .set(q('.boats'), { filter: 'url(#his-colour)' }, 0)
@@ -260,21 +261,65 @@ function name(q) {
   return tl
 }
 
-/** 15. Below the surface one last time: the brand, and its promise. */
-function promise(q) {
+const DOOR = 1146
+
+/** 15. The loud boats drift off. Nagi comes up in their place, and people from the city step in. */
+function boarding(q) {
+  const tl = gsap
+    .timeline()
+    .to(q('.kanji'), { autoAlpha: 0, duration: 0.8 }, 0)
+    .to(q('.enter-party'), { x: PARTY_AWAY, duration: 3.4, ease: 'power2.inOut' }, 0.1)
+    .to(q('.enter-yacht'), { x: 1300, duration: 3.4, ease: 'power2.inOut' }, 0.1)
+    .to(COASTING.map(([n]) => q(`.lane-${n}`)[0]), { '--x': 2700, duration: 3, ease: 'power2.inOut' }, 0)
+    .set(q('.surfacing'), { autoAlpha: 1 }, 2.2)
+    .fromTo(q('.boat'), { y: 380 }, { y: 0, duration: 3, ease: 'power2.out' }, 2.2)
+    .fromTo(q('.jetty'), { x: 520 }, { x: 0, duration: 2.4, ease: 'power2.out' }, 2.4)
+    .fromTo(q('.ripples > *'), { scaleX: 0, transformOrigin: '50% 50%' }, { scaleX: 1, duration: 2.2, stagger: 0.25, ease: 'power2.out' }, 2.2)
+    .fromTo(q('.above .lit'), { opacity: 0 }, { opacity: 1, duration: 0.9 }, 4.8)
+    .fromTo(q('.beams-on'), { opacity: 0 }, { opacity: 1, duration: 1.2 }, 5.2)
+    .fromTo(q('.above .door-light'), { opacity: 0 }, { opacity: 1, duration: 0.9 }, 5.2)
+
+  // One passenger for each porthole: it lights up as soon as they are inside.
+  q('.passenger').forEach((el, i) => {
+    const at = 4 + i * 1.4
+    tl.fromTo(el, { x: 1980 }, { x: DOOR, duration: 5.4, ease: 'none' }, at)
+      .to(el, { autoAlpha: 0, duration: 0.5 }, at + 5.2)
+      .fromTo(q(`.above .guest-${i}`), { opacity: 0 }, { opacity: 1, duration: 0.9 }, at + 6)
+  })
+  return tl.to(q('.above .door-light'), { opacity: 0, duration: 0.8 }, '>-0.6')
+}
+
+/**
+ * 16. He takes them down in one movement: he sinks a little, the view sinks with him, and the city
+ * rises out of sight. The boat above and the boat under the surface share one position throughout.
+ */
+function dive(q) {
+  const scale = Math.max(window.innerWidth / 1920, window.innerHeight / 1080)
+  const screen = window.innerHeight / scale
+  const at = { view: 0, boat: 0 }
+  const place = () => {
+    gsap.set(q('.harbour, .above'), { yPercent: -100 * at.view })
+    gsap.set(q('.abyss'), { yPercent: 100 - 100 * at.view })
+    gsap.set(q('.sinking'), { y: at.boat })
+    gsap.set(q('.boat'), { y: at.boat + screen * at.view })
+  }
   return gsap
     .timeline()
-    .to(q('.kanji'), { autoAlpha: 0, duration: 0.7 }, 0)
-    .set(q('.nagi-place'), { ...nagiTo(50, 15.5, 0.55), duration: 0 }, 0)
-    .set(q('.dusk'), { autoAlpha: 1 }, 0)
-    .to(q('.harbour'), { yPercent: -18, autoAlpha: 0, duration: 1.6, ease: 'power2.inOut' }, 0.2)
-    .to(q('.nagi-place, .deep .japanese-name'), { autoAlpha: 1, duration: 1.2 }, 1.2)
-    .fromTo(q('.lockup > *'), { autoAlpha: 0, y: -24 }, { autoAlpha: 1, y: 0, stagger: 0.6, ...SINK }, 1.8)
+    // Nothing in the harbour moves any more, so the browser can lift it as one still picture.
+    .set(q('.boats'), { display: 'none' }, 0)
+    .set(q('.harbour'), { className: 'harbour frozen' }, 0)
+    .set(q('.abyss'), { yPercent: 100, autoAlpha: 1 }, 0)
+    .to(q('.gangway'), { x: 220, duration: 0.9, ease: 'power2.inOut' }, 0)
+    .to(q('.reflection'), { opacity: 0, duration: 1 }, 0.6)
+    .to(at, { boat: 90, duration: 4.4, ease: 'sine.inOut', onUpdate: place }, 0.7)
+    .to(q('.under'), { opacity: 1, duration: 2.4, ease: 'sine.inOut' }, 0.9)
+    .to(at, { view: 1, duration: 5.4, ease: 'sine.inOut', onUpdate: place }, 1.3)
+    .fromTo(q('.last > *'), { autoAlpha: 0, y: -24 }, { autoAlpha: 1, y: 0, stagger: 0.8, ...SINK }, 6)
 }
 
 export const STEPS = [
   cover, partyBoat, luxuryYacht, speedboats, teleport,
   meetNagi, family, lawyer, purple,
   pressure, afraid, headlights,
-  place, breathe, name, promise,
+  place, offer, name, boarding, dive,
 ]
